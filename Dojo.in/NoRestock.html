@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Dojo Anime Figures</title>
+  <link rel="shortcut icon" href="Fav/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+      <!-- Announcement -->
+  <div class="announcement">
+    <div class="marquee marquee--hover-pause">
+      <ul class="marquee__content">
+        <li>🆓🚚 ₹499 + Free Delivery </li>
+        <li>⚡🚚 Fast Delivery</li>
+        <li>📞 24/7 Customer Support</li>
+        <li>⛩️ Exclusive Anime Figures</li>
+      </ul>
+      <ul class="marquee__content" aria-hidden="true">
+        <li>🆓🚚 ₹499 + Free Delivery </li>
+        <li>⚡🚚 Fast Delivery</li>
+        <li>📞 24/7 Customer Support</li>
+        <li>⛩️ Exclusive Anime Figures</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Header: logo + search + account/wishlist/cart -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><img src="Site_Images/Main_logo.jpg" style="width: 40px; height: 40px;float:left" alt=""><span><img src="Site_Images/Logo_text.jpg" style="height: 32px; margin-top: 5px;padding-left: 8px; " alt=""></span></a>
+
+      <form class="search" role="search" aria-label="Sitewide search" onsubmit="event.preventDefault(); alert('Searching for: ' + this.q.value);">
+        <input name="q" type="search" placeholder="Search products, brands, categories…" aria-label="Search" />
+        <button type="submit" aria-label="Submit search"><span><img src="Site_Images/searchf.png" style="width: 1.5rem" alt=""></span></button>
+      </form>
+
+      <nav class="quick" aria-label="Account short actions">
+        <a href="Login.html" aria-label="Account">
+          <span class="icon">👤</span><span>Account</span>
+        </a>
+        <a href="Wishlist.html" aria-label="Wishlist">
+          <span class="icon">❤️</span><span>Wishlist</span>
+        </a>
+        <a href="#cart" aria-label="Cart">
+          <span class="icon">🛒</span><span>Cart</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Secondary row: New Arrivals + Categories -->
+  <div class="nav2" role="navigation" aria-label="Filters">
+    <div class="nav2-inner">
+      <a class="chip primary" style="background:#fff;color:#111827;border-color:#111827" href="index.html">Home</a>
+      <a class="chip" style="background:#111827;color:#fff;border-color:#111827" href="#cat-men">NO RESTOCK</a>
+      <a class="chip" href="#cat-women">category 2</a>
+      <a class="chip" href="#cat-kids">category 3</a>
+      <a class="chip" href="#cat-accessories">category 4</a>
+      <a class="chip" href="#cat-sale">Sale</a>
+    </div>
+  </div>
+
+  <!-- Optional hero -->
+  <section class="hero">
+    <div class="blurb">
+      <h1>No Restock </h1>
+      <p>Discover this week’s new arrivals across categories.</p>
+    </div>
+  </section>
+
+  <!-- Product listing -->
+  <main class="section" role="main">
+    <h2>New Arrivals</h2>
+    <div class="grid" id="product-grid">
+      <!-- Card 1 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true"><img src="Product_Images/P1.jpg" style="height: 20rem;" alt=""></div>
+        <div class="body">
+          <div class="title">Item 1</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹4,999</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Dojo Runner Sneaker to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Dojo Runner Sneaker to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 2 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 2</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹1,899</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Summer Linen Shirt to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Summer Linen Shirt to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 3 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 3</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹2,499</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Everyday Backpack to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Everyday Backpack to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 4 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 4</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹699</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Kids Graphic Tee to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Kids Graphic Tee to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 5 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 5</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹3,299</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Wireless Earbuds to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Wireless Earbuds to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 6 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 6</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹2,799</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Classic Denim Jacket to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Classic Denim Jacket to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 6 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 6</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹2,799</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Classic Denim Jacket to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Classic Denim Jacket to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 6 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 6</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹2,799</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Classic Denim Jacket to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Classic Denim Jacket to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 6 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 6</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹2,799</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Classic Denim Jacket to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Classic Denim Jacket to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 6 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 6</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹2,799</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Classic Denim Jacket to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Classic Denim Jacket to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 6 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 6</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹2,799</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Classic Denim Jacket to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Classic Denim Jacket to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 6 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">IMG</div>
+        <div class="body">
+          <div class="title">Item 6</div>
+          <div class="muted">Category • Name</div>
+          <div class="price">₹2,799</div>
+          <div class="actions">
+            <button class="btn primary" aria-label="Add Classic Denim Jacket to cart">Add to Cart</button>
+            <button class="btn wish" aria-label="Add Classic Denim Jacket to wishlist">♡ Wish</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">thedojo.in</div>
+        <div class="small">Your everyday marketplace for fashion, accessories, and more.</div>
+      </div>
+      <div class="small">© <span id="yr"></span> thedojo.in • All rights reserved</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

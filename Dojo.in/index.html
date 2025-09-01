@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" class="enable-animation">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The DOJO — thedojo.in</title>
+  <meta name="description" content="The DOJO — Anime action figures store in India.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Announcement bar -->
+  <div class="announcement" role="region" aria-label="Store announcements">
+    <div class="marquee marquee--hover-pause">
+      <ul class="marquee__content">
+        <li>🆓🚚 ₹499 + Free Delivery </li>
+        <li>⚡🚚 Fast Delivery</li>
+        <li>📞 24/7 Customer Support</li>
+        <li>⛩️ Exclusive Anime Figures</li>
+      </ul>
+      <ul class="marquee__content" aria-hidden="true">
+        <li>🆓🚚 ₹499 + Free Delivery </li>
+        <li>⚡🚚 Fast Delivery</li>
+        <li>📞 24/7 Customer Support</li>
+        <li>⛩️ Exclusive Anime Figures</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary">
+      <div class="brand"><span><a href="index.html"><img style="float: left; width: 2rem;" src="Site_Images/Main_logo.jpg" alt=""> <span><img style="float: left; height: 2rem; padding-left: 1rem;" src="Site_Images/Logo_text.jpg" alt=""></span></span></div></a>
+      <div class="grow"></div>
+      <div class="search">
+        <span aria-hidden="true">🔍</span>
+        <input id="searchInput" placeholder="Search (Naruto, Luffy, Goku)" aria-label="Search products">
+      </div>
+      <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+      <div class="actions" id="actionsBar">
+        <button class="icon-btn" id="accountBtn" aria-label="Account"><span class="icon-emoji">👤</span><span class="hide-sm">Account</span></button>
+        <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist"><span class="icon-emoji">💖</span><span class="hide-sm">Wishlist</span></button>
+        <button class="icon-btn badge" id="cartBtn" value="0" aria-label="Cart"><span class="icon-emoji">🛒</span><span class="hide-sm">Cart</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Level up the Shelf</h1>
+        <p>Collectible anime action figures shipped fast from The DOJO — thedojo.in</p>
+        <div class="cta">
+          <button class="btn" id="shopNow">Shop now</button>
+          <button class="btn outline" id="openWishlist">View wishlist</button>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=1200&auto=format&fit=crop" alt="Display of anime figures" style="border-radius:12px;border:1px solid #eee">
+      </div>
+    </section>
+<div style="font-weight: 600; display: flex; justify-content: center; margin: 1.5rem 0rem;">
+  <a style="background-color: #fff; border-radius: 0.5rem; padding: 0.9rem 0.5rem; font-size: 1.2rem;letter-spacing: 3px; font-weight: 700; font-family: monospace;"><span style="color:black;  ">CATEGORIES</span></a>
+</div>
+    <div class="card-categories">
+        <a class="main-card" href="#"> 
+          <img style="height: 15rem;" src="Product_Images/P1.png" alt="">
+          <button style="background-color: black; border-radius: 0.5rem;"><span>NO RESTOCK</span></button>
+        </a>
+        <div class="main-card">
+          <img style="height: 15rem;" src="Product_Images/P1.png" alt="">
+          <button style="background-color: black; border-radius: 0.5rem;"><span>ACTION FIGURES</span></button>
+        </div>
+        <div class="main-card">
+          <img style="height: 15rem;" src="Product_Images/P1.png" alt="">
+          <button style="background-color: black; border-radius: 0.5rem;"><span>MINIATURES</span></button>
+        </div>
+        <div class="main-card">
+          <img style="height: 15rem;" src="Product_Images/P1.png" alt="">
+          <button style="background-color: black; border-radius: 0.5rem;"><span>KEYCHAINS</span></button>
+        </div>
+        <div class="main-card">
+          <img style="height: 15rem;" src="Product_Images/P1.png" alt="">
+          <button style="background-color: black; border-radius: 0.5rem;"><span>Q-POSKET</span></button>
+        </div>
+        <div class="main-card">
+          <img style="height: 15rem;" src="Product_Images/P1.png" alt="">
+          <button style="background-color: black; border-radius: 0.5rem;"><span>BOBBLEHEADS</span></button>
+        </div>
+        <div class="main-card">
+          <img style="height: 15rem;" src="Product_Images/P1.png" alt="">
+          <button style="background-color: black; border-radius: 0.5rem;"><span>PREMIUM FIGURES</span></button>
+        </div>
+        <div class="main-card">
+          <img style="height: 15rem;" src="Product_Images/P1.png" alt="">
+          <button style="background-color: black; border-radius: 0.5rem;"><span>DOJO'S MYSTERY</span></button>
+        </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Featured Figures</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="shopPanel">Shop</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="wishlistPanel">Wishlist</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="accountPanel">Account</button>
+      </div>
+    </div>
+
+    <!-- Shop -->
+    <section id="shopPanel" class="panel active" role="tabpanel" aria-label="Shop">
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <!-- Wishlist -->
+    <section id="wishlistPanel" class="panel" role="tabpanel" aria-label="Wishlist">
+      <div id="wishlistList" class="list"></div>
+    </section>
+
+    <!-- Account -->
+    <section id="accountPanel" class="panel" role="tabpanel" aria-label="Account">
+      <div class="list" id="accountCardWrap"></div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cartOverlay" class="cart-overlay" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-labelledby="cartTitle" aria-hidden="true" role="dialog">
+    <header class="cart-header">
+      <h3 id="cartTitle" style="margin:0">Your Cart</h3>
+      <button class="cart-close" type="button" aria-label="Close cart">✖</button>
+    </header>
+    <section id="cartItems" class="cart-items" aria-live="polite"></section>
+    <footer class="cart-footer">
+      <div class="row"><span>Subtotal</span><strong id="cartSubtotal">₹0.00</strong></div>
+      <button class="btn" style="width:100%">Checkout</button>
+    </footer>
+  </aside>
+
+  <!-- Account Modal -->
+  <div id="accountOverlay" class="modal-overlay" aria-hidden="true"></div>
+  <div id="accountModal" class="modal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-label="Account">
+      <h3 style="margin:0 0 8px 0">Account</h3>
+      <p class="muted" id="accountStatus">Sign in to sync wishlist and orders.</p>
+      <div id="authForm">
+        <div class="field">
+          <label>Email</label>
+          <input id="email" type="email" placeholder="name@example.com">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="password" type="password" placeholder="••••••••">
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn outline" id="closeAccount">Cancel</button>
+          <button class="btn" id="loginBtn">Sign In</button>
+        </div>
+      </div>
+      <div id="accountInfo" style="display:none">
+        <div class="field">
+          <strong>Email:</strong> <span id="infoEmail"></span>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn outline" id="logoutBtn">Log out</button>
+          <button class="btn" id="gotoAccount">Go to Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="inner">
+      <div class="cols">
+        <div>
+          <div class="brand" style="margin-bottom:8px"><span class="dot"></span> The DOJO</div>
+          <p class="muted">Collectible anime action figures curated in India. Fast delivery, friendly support, and fair pricing.</p>
+        </div>
+        <div>
+          <strong>Support</strong>
+          <p class="muted">support@thedojo.in</p>
+          <p class="muted">24/7 chat available</p>
+        </div>
+        <div>
+          <strong>Store</strong>
+          <p class="muted">Shipping & returns</p>
+          <p class="muted">Terms & privacy</p>
+        </div>
+      </div>
+      <div class="muted">© <span id="year"></span> The DOJO — thedojo.in</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

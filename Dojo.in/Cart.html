@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en" class="enable-animation">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The DOJO — thedojo.in</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <!-- Announcement -->
+  <div class="announcement">
+    <div class="marquee marquee--hover-pause">
+      <ul class="marquee__content">
+        <li>🆓🚚 ₹499 + Free Delivery </li>
+        <li>⚡🚚 Fast Delivery</li>
+        <li>📞 24/7 Customer Support</li>
+        <li>⛩️ Exclusive Anime Figures</li>
+      </ul>
+      <ul class="marquee__content" aria-hidden="true">
+        <li>🆓🚚 ₹499 + Free Delivery </li>
+        <li>⚡🚚 Fast Delivery</li>
+        <li>📞 24/7 Customer Support</li>
+        <li>⛩️ Exclusive Anime Figures</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="topbar">
+    <div class="nav">
+      <div class="brand"><span class="dot"></span> The DOJO</div>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#999" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.471 6.471 0 0 0 4.23-1.57l.27.28v.79L20 21.49 21.49 20 15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input id="searchInput" placeholder="Search figures (e.g., Naruto, Luffy)"/>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="wishlistBtn">Wishlist</button>
+        <button class="icon-btn" id="accountBtn">Account</button>
+        <button class="icon-btn badge" id="cartBtn" value="0" aria-label="Open cart">Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Level up the Shelf</h1>
+        <p>Hand-picked anime action figures, shipped fast from The DOJO — thedojo.in</p>
+        <div class="cta">
+          <button class="btn" id="shopNow">Shop now</button>
+          <button class="btn outline" id="openWishlist">View wishlist</button>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=1200&auto=format&fit=crop" alt="Hero" style="border-radius:12px;border:1px solid #eee">
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Featured Figures</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="shopPanel">Shop</button>
+        <button class="tab" data-tab="wishlistPanel">Wishlist</button>
+        <button class="tab" data-tab="accountPanel">Account</button>
+      </div>
+    </div>
+
+    <!-- Shop panel -->
+    <section id="shopPanel" class="panel active">
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <!-- Wishlist panel -->
+    <section id="wishlistPanel" class="panel">
+      <div id="wishlistList" class="list"></div>
+    </section>
+
+    <!-- Account panel -->
+    <section id="accountPanel" class="panel">
+      <div class="list" id="accountCardWrap"></div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cartOverlay" class="cart-overlay" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-labelledby="cartTitle" aria-hidden="true" role="dialog">
+    <header class="cart-header">
+      <h3 id="cartTitle" style="margin:0">Your Cart</h3>
+      <button class="cart-close" type="button" aria-label="Close cart">&times;</button>
+    </header>
+    <section id="cartItems" class="cart-items" aria-live="polite"></section>
+    <footer class="cart-footer">
+      <div class="row"><span>Subtotal</span><strong id="cartSubtotal">₹0.00</strong></div>
+      <button class="btn" style="width:100%">Checkout</button>
+    </footer>
+  </aside>
+
+  <!-- Account Modal -->
+  <div id="accountOverlay" class="modal-overlay"></div>
+  <div id="accountModal" class="modal" aria-hidden="true" style="display:none">
+    <div class="sheet">
+      <h3 style="margin:0 0 8px 0">Account</h3>
+      <p class="muted" id="accountStatus">Sign in to sync wishlist and orders.</p>
+      <div id="authForm">
+        <div class="field">
+          <label>Email</label>
+          <input id="email" type="email" placeholder="name@example.com">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="password" type="password" placeholder="••••••••">
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn outline" id="closeAccount">Cancel</button>
+          <button class="btn" id="loginBtn">Sign In</button>
+        </div>
+      </div>
+      <div id="accountInfo" style="display:none">
+        <div class="field">
+          <strong>Email:</strong> <span id="infoEmail"></span>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn outline" id="logoutBtn">Log out</button>
+          <button class="btn" id="gotoAccount">Go to Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="inner">
+      <div class="cols">
+        <div>
+          <div class="brand" style="margin-bottom:8px"><span class="dot"></span> The DOJO</div>
+          <p class="muted">Collectible anime action figures curated in India. Fast delivery, friendly support, and fair pricing.</p>
+        </div>
+        <div>
+          <strong>Support</strong>
+          <p class="muted">support@thedojo.in</p>
+          <p class="muted">24/7 chat available</p>
+        </div>
+        <div>
+          <strong>Store</strong>
+          <p class="muted">Shipping & returns</p>
+          <p class="muted">Terms & privacy</p>
+        </div>
+      </div>
+      <div class="muted">© <span id="year"></span> The DOJO — thedojo.in</div>
+    </div>
+  </footer>
+
+  <script>
+    // Data: 12 demo items (anime action figures)
+    const PRODUCTS = [
+      {id:'naruto-01', title:'Naruto Uzumaki Figure', brand:'Shinobi Line', price:1299, image:'https://images.unsplash.com/photo-1604275688533-38fddf3f6d63?q=80&w=800&auto=format&fit=crop'},
+      {id:'sasuke-01', title:'Sasuke Uchiha Figure', brand:'Shinobi Line', price:1399, image:'https://images.unsplash.com/photo-1590649880765-91b1956b9fdd?q=80&w=800&auto=format&fit=crop'},
+      {id:'sakura-01', title:'Sakura Haruno Figure', brand:'Leaf Collection', price:1199, image:'https://images.unsplash.com/photo-1546776310-eef45dd6d63c?q=80&w=800&auto=format&fit=crop'},
+      {id:'kakashi-01', title:'Kakashi Hatake Figure', brand:'ANBU Series', price:1599, image:'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?q=80&w=800&auto=format&fit=crop'},
+      {id:'luffy-01', title:'Monkey D. Luffy Figure', brand:'Grand Line', price:1499, image:'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop'},
+      {id:'zoro-01', title:'Roronoa Zoro Figure', brand:'Grand Line', price:1699, image:'https://images.unsplash.com/photo-1549880181-56a44cf4a9a7?q=80&w=800&auto=format&fit=crop'},
+      {id:'sanji-01', title:'Sanji Figure', brand:'Grand Line', price:1399, image:'https://images.unsplash.com/photo-1603384690135-c96ef8f2910a?q=80&w=800&auto=format&fit=crop'},
+      {id:'tanjiro-01', title:'Tanjiro Kamado Figure', brand:'Demon Series', price:1499, image:'https://images.unsplash.com/photo-1596337325020-5c0f5f17ea5e?q=80&w=800&auto=format&fit=crop'},
+      {id:'nezuko-01', title:'Nezuko Kamado Figure', brand:'Demon Series', price:1399, image:'https://images.unsplash.com/photo-1604908554163-0e2a9b422a2b?q=80&w=800&auto=format&fit=crop'},
+      {id:'goku-01', title:'Son Goku Figure', brand:'Saiyan Saga', price:1599, image:'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop'},
+      {id:'vegeta-01', title:'Vegeta Figure', brand:'Saiyan Saga', price:1599, image:'https://images.unsplash.com/photo-1520975922284-9d7f4e6ea5f8?q=80&w=800&auto=format&fit=crop'},
+      {id:'saitama-01', title:'Saitama Figure', brand:'One Punch', price:1299, image:'https://images.unsplash.com/photo-1592813630417-9f08d252d0bf?q=80&w=800&auto=format&fit=crop'}
+    ];
+
+    // Utils: currency INR
+    const money = (n)=>'₹'+Number(n).toFixed(2);
+
+    // Storage keys
+    const CART_KEY='dojo.cart.v1';
+    const WISH_KEY='dojo.wish.v1';
+    const USER_KEY='dojo.user.v1';
+
+    const load = (k,def)=>{ try { return JSON.parse(localStorage.getItem(k)) ?? def } catch { return def } };
+    const save = (k,v)=> localStorage.setItem(k, JSON.stringify(v));
+
+    // Cart helpers
+    const cartLoad = ()=> load(CART_KEY,{});
+    const cartSave = (c)=> save(CART_KEY,c);
+    const cartItemsArr = (c)=> Object.entries(c).map(([key, item])=>({key,...item}));
+    const cartTotalQty = (c)=> cartItemsArr(c).reduce((s,i)=>s+i.qty,0);
+    const cartSubtotal = (c)=> cartItemsArr(c).reduce((s,i)=>s+i.qty*i.price,0);
+
+    function addToCart(prod, qty=1){
+      const cart = cartLoad();
+      const key = prod.id;
+      if(cart[key]) cart[key].qty += qty; else cart[key] = { id: prod.id, title: prod.title, price: prod.price, image: prod.image, qty };
+      cartSave(cart);
+      renderCartBadge();
+    }
+    function decCart(key){
+      const c = cartLoad();
+      if(!c[key]) return;
+      if(c[key].qty>1) c[key].qty -= 1;
+      cartSave(c);
+    }
+    function remCart(key){
+      const c = cartLoad();
+      delete c[key];
+      cartSave(c);
+    }
+
+    // Wishlist helpers
+    const wishLoad = ()=> load(WISH_KEY,[]);
+    const wishSave = (w)=> save(WISH_KEY,w);
+    function toggleWishlist(id){
+      const list = wishLoad();
+      const i = list.indexOf(id);
+      if(i>=0){ list.splice(i,1); } else { list.push(id); }
+      wishSave(list);
+    }
+    const inWishlist = (id)=> wishLoad().includes(id);
+
+    // Account helpers (mock)
+    const userLoad = ()=> load(USER_KEY,null);
+    const userSave = (u)=> save(USER_KEY,u);
+    const userClear = ()=> localStorage.removeItem(USER_KEY);
+
+    // DOM refs
+    const gridEl = document.getElementById('grid');
+    const searchInput = document.getElementById('searchInput');
+    const cartBtn = document.getElementById('cartBtn');
+    const wishlistBtn = document.getElementById('wishlistBtn');
+    const openWishlistBtn = document.getElementById('openWishlist');
+    const shopNowBtn = document.getElementById('shopNow');
+
+    // Render product cards
+    function renderGrid(items){
+      gridEl.innerHTML = '';
+      items.forEach(p=>{
+        const card = document.createElement('div');
+        card.className='card product';
+        card.dataset.id=p.id;
+        card.innerHTML = `
+          <div class="media"><img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="body">
+            <div class="title">${p.title}</div>
+            <div class="meta">${p.brand}</div>
+            <div class="price-row">
+              <div class="price">${money(p.price)}</div>
+            </div>
+            <div class="actions">
+              <button class="btn small" data-action="add" data-id="${p.id}">Add to cart</button>
+              <button class="btn small wish" data-action="wish" data-id="${p.id}">${inWishlist(p.id)?'♥ Saved':'♡ Wishlist'}</button>
+            </div>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
+    }
+
+    // Filter by search
+    function applySearch(){
+      const q = (searchInput.value||'').toLowerCase();
+      const filtered = PRODUCTS.filter(p => p.title.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q));
+      renderGrid(filtered);
+    }
+
+    // Cart drawer rendering
+    function renderCartDrawer(){
+      const wrap = document.getElementById('cartItems');
+      const sub = document.getElementById('cartSubtotal');
+      const cart = cartLoad();
+      const items = cartItemsArr(cart);
+      wrap.innerHTML='';
+      if(items.length===0){
+        wrap.innerHTML = `<p class="muted" style="padding:12px">Cart is empty.</p>`;
+        sub.textContent = money(0);
+        renderCartBadge();
+        return;
+      }
+      items.forEach(it=>{
+        const node = document.createElement('div');
+        node.className='cart-item';
+        node.innerHTML = `
+          <img class="cart-item-thumb" src="${it.image}" alt="">
+          <div>
+            <div class="cart-item-title">${it.title}</div>
+            <div class="cart-item-meta">${money(it.price)} • ${it.id}</div>
+          </div>
+          <div class="cart-item-actions">
+            <div class="qty-control">
+              <button class="qty-btn" data-type="dec" data-key="${it.key}">−</button>
+              <input class="qty-input" data-type="qty" data-key="${it.key}" type="number" min="1" value="${it.qty}">
+              <button class="qty-btn" data-type="inc" data-key="${it.key}">+</button>
+            </div>
+            <div style="font-size:13px;font-weight:700">${money(it.price*it.qty)}</div>
+            <button class="remove-btn" data-type="rm" data-key="${it.key}">Remove</button>
+          </div>
+        `;
+        wrap.appendChild(node);
+      });
+      sub.textContent = money(cartSubtotal(cart));
+      renderCartBadge();
+    }
+
+    // Wishlist rendering
+    function renderWishlistPanel(){
+      const wrap = document.getElementById('wishlistList');
+      const list = wishLoad();
+      wrap.innerHTML = '';
+      if(list.length===0){
+        wrap.innerHTML = `<p class="muted">No items in wishlist.</p>`;
+        return;
+      }
+      list.forEach(id=>{
+        const p = PRODUCTS.find(x=>x.id===id);
+        if(!p) return;
+        const row = document.createElement('div');
+        row.className='item';
+        row.innerHTML = `
+          <img src="${p.image}" alt="">
+          <div style="flex:1">
+            <div style="font-weight:700">${p.title}</div>
+            <div class="muted">${p.brand}</div>
+            <div style="margin-top:6px;font-weight:700">${money(p.price)}</div>
+          </div>
+          <div style="display:grid;gap:6px">
+            <button class="btn small" data-wish-add="${p.id}">Add to cart</button>
+            <button class="btn small outline" data-wish-rem="${p.id}">Remove</button>
+          </div>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    // Account panel rendering
+    function renderAccountPanel(){
+      const wrap = document.getElementById('accountCardWrap');
+      wrap.innerHTML='';
+      const user = userLoad();
+      const card = document.createElement('div');
+      card.className='item';
+      card.innerHTML = user ? `
+        <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop" alt="">
+        <div style="flex:1">
+          <div style="font-weight:700">Welcome back</div>
+          <div class="muted">${user.email}</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button class="btn small" id="openAccountModal">Manage</button>
+            <button class="btn small outline" id="logoutInline">Log out</button>
+          </div>
+        </div>
+      ` : `
+        <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop" alt="">
+        <div style="flex:1">
+          <div style="font-weight:700">Guest</div>
+          <div class="muted">Sign in to save wishlist and orders.</div>
+          <div style="margin-top:8px">
+            <button class="btn small" id="openAccountModal">Sign in</button>
+          </div>
+        </div>
+      `;
+      wrap.appendChild(card);
+    }
+
+    // Badge
+    function renderCartBadge(){
+      const badge = document.getElementById('cartBtn');
+      const count = cartTotalQty(cartLoad());
+      badge.setAttribute('value', count>0? String(count): '0');
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        if(btn.dataset.tab==='wishlistPanel') renderWishlistPanel();
+        if(btn.dataset.tab==='accountPanel') renderAccountPanel();
+      });
+    });
+
+    // Event delegation for products, wishlist, cart controls
+    document.addEventListener('click', (e)=>{
+      // Product actions
+      const addId = e.target?.dataset?.id;
+      if(e.target?.dataset?.action==='add' && addId){
+        const p = PRODUCTS.find(x=>x.id===addId);
+        addToCart(p,1);
+        openCart();
+      }
+      if(e.target?.dataset?.action==='wish' && addId){
+        toggleWishlist(addId);
+        applySearch();
+        if(document.getElementById('wishlistPanel').classList.contains('active')) renderWishlistPanel();
+      }
+
+      // Wishlist panel actions
+      const addFromWish = e.target?.dataset?.wishAdd;
+      const remFromWish = e.target?.dataset?.wishRem;
+      if(addFromWish){
+        const p = PRODUCTS.find(x=>x.id===addFromWish);
+        addToCart(p,1);
+        openCart();
+      }
+      if(remFromWish){
+        const list = wishLoad().filter(x=>x!==remFromWish);
+        wishSave(list);
+        renderWishlistPanel();
+        applySearch();
+      }
+
+      // Cart button
+      if(e.target===cartBtn) openCart();
+
+      // Account top button
+      if(e.target.id==='accountBtn'){
+        openAccountModal();
+      }
+      if(e.target.id==='openWishlist'){
+        document.querySelector('.tab[data-tab="wishlistPanel"]').click();
+      }
+      if(e.target.id==='shopNow'){
+        document.querySelector('.tab[data-tab="shopPanel"]').click();
+        window.scrollTo({top: document.querySelector('#shopPanel').offsetTop - 80, behavior:'smooth'});
+      }
+    });
+
+    // Cart drawer open/close
+    function openCart(){
+      document.getElementById('cartOverlay').classList.add('is-open');
+      document.getElementById('cartDrawer').classList.add('is-open');
+      renderCartDrawer();
+    }
+    function closeCart(){
+      document.getElementById('cartOverlay').classList.remove('is-open');
+      document.getElementById('cartDrawer').classList.remove('is-open');
+    }
+    document.getElementById('cartOverlay').addEventListener('click', closeCart);
+    document.querySelector('.cart-close').addEventListener('click', closeCart);
+
+    // Cart controls inside drawer
+    document.getElementById('cartItems').addEventListener('click',(e)=>{
+      const type = e.target?.dataset?.type;
+      const key = e.target?.dataset?.key;
+      if(type==='inc' && key){
+        const c = cartLoad(); if(!c[key]) return; c[key].qty += 1; cartSave(c); renderCartDrawer();
+      }
+      if(type==='dec' && key){
+        const c = cartLoad(); if(!c[key]) return; if(c[key].qty>1){ c[key].qty -= 1; cartSave(c); renderCartDrawer(); }
+      }
+      if(type==='rm' && key){
+        remCart(key); renderCartDrawer();
+      }
+    });
+    document.getElementById('cartItems').addEventListener('change',(e)=>{
+      const type = e.target?.dataset?.type;
+      const key = e.target?.dataset?.key;
+      if(type==='qty' && key){
+        const val = Math.max(1, parseInt(e.target.value||'1',10));
+        const c = cartLoad(); if(!c[key]) return; c[key].qty = val; cartSave(c); renderCartDrawer();
+      }
+    });
+
+    // Search input
+    searchInput.addEventListener('input', applySearch);
+
+    // Account modal
+    const accountOverlay = document.getElementById('accountOverlay');
+    const accountModal = document.getElementById('accountModal');
+    document.getElementById('closeAccount').addEventListener('click', closeAccountModal);
+    document.getElementById('loginBtn').addEventListener('click', ()=>{
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      if(!email || !pass){ alert('Enter email and password'); return; }
+      userSave({email});
+      renderAccountUI();
+    });
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{ userClear(); renderAccountUI(); });
+    document.addEventListener('click',(e)=>{
+      if(e.target.id==='openAccountModal') openAccountModal();
+      if(e.target.id==='logoutInline'){ userClear(); renderAccountUI(); renderAccountPanel(); }
+    });
+    accountOverlay.addEventListener('click', closeAccountModal);
+
+    function openAccountModal(){
+      accountOverlay.classList.add('open');
+      accountModal.style.display='grid';
+      renderAccountUI();
+    }
+    function closeAccountModal(){
+      accountOverlay.classList.remove('open');
+      accountModal.style.display='none';
+    }
+    function renderAccountUI(){
+      const user = userLoad();
+      const status = document.getElementById('accountStatus');
+      const authForm = document.getElementById('authForm');
+      const info = document.getElementById('accountInfo');
+      const emailOut = document.getElementById('infoEmail');
+      if(user){
+        status.textContent='Signed in';
+        authForm.style.display='none';
+        info.style.display='block';
+        emailOut.textContent=user.email;
+      }else{
+        status.textContent='Sign in to sync wishlist and orders.';
+        authForm.style.display='block';
+        info.style.display='none';
+      }
+      renderAccountPanel();
+    }
+    document.getElementById('gotoAccount').addEventListener('click', ()=>{
+      closeAccountModal();
+      document.querySelector('.tab[data-tab="accountPanel"]').click();
+    });
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderGrid(PRODUCTS);
+    applySearch();
+    renderCartBadge();
+    renderWishlistPanel();
+    renderAccountPanel();
+  </script>
+</body>
+</html>
